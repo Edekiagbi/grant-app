@@ -1,0 +1,16 @@
+[Unit]
+Description=Grant App Queue Worker
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+Restart=always
+ExecStartPre=-/usr/bin/php /var/www/grant-app/artisan queue:restart
+ExecStart=/usr/bin/php /var/www/grant-app/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+ExecReload=/bin/kill -USR1 $MAINPID
+KillMode=process
+TimeoutStopSec=3600
+
+[Install]
+WantedBy=multi-user.target
